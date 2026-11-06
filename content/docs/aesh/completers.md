@@ -26,6 +26,16 @@ public interface OptionCompleter<T extends CompleterInvocation> {
 - `DefaultValueOptionCompleter` - Uses defined default values
 - `FileOptionCompleter` - Completes file paths
 
+## Fuzzy Completion Fallback
+
+Tab completion matches exact prefixes first. When no command, subcommand, or option name matches the typed word, Æsh falls back to fuzzy matching: typos like `comit` complete to `commit`, and camelCase abbreviations like `gCI` match `getCursorIndex`. A single match replaces the typed word; multiple matches are listed ranked by score. Words shorter than two characters never fuzzy-match.
+
+Enabled by default in the interactive terminal. Shell completion scripts (`--aesh-complete`) are unaffected. To disable:
+
+```java
+SettingsBuilder.builder().fuzzyCompletion(false)...
+```
+
 ## Custom Color Completer
 
 ```java
