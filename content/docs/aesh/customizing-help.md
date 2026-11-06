@@ -1,0 +1,97 @@
+---
+date: '2026-11-06T09:00:00+01:00'
+draft: false
+title: 'Customizing Help Output'
+weight: 5
+---
+
+Every knob that shapes `--help` in one place: what renders where, which attribute controls it, and what wins when several apply. (Spacing simplified in the samples below.)
+
+## Where everything renders
+
+A fully dressed `--help` looks like this, top to bottom:
+
+```
+Deploy an application                            <- description
+Usage: deploy [OPTIONS] <artifact>               <- synopsis (collapseSynopsis)
+
+Runs the deployment pipeline.                    <- header
+Arguments:                                       <- separateArgumentsSection
+  <artifact>         The artifact to deploy
+Options:                                         <- default Options section
+  -h, --help             Display this help and exit
+      --target=<target>  Target environment
+Environments:                                    <- helpGroup (@Option)
+      --prod             Deploy to production
+Examples:                                        <- provider sections
+  deploy app.jar       Deploy the jar
+Documentation: https://example.com/deploy        <- helpUrl
+For support, contact ops@example.com             <- footer
+```
+
+For group commands, a `<name> commands:` listing (or the named `helpGroup` sections plus `Other:`) is inserted after the options and before the footer. The provider's additional sections merge into that listing: a section whose name matches a `helpGroup` is appended to the group instead of creating a duplicate heading.
+
+## Which knob do I need?
+
+| I want to… | Use |
+|---|---|
+| Collapse a long `Usage:` line to `[OPTIONS]` | `collapseSynopsis = Toggle.ON` |
+| Show each option's default under its description | `showDefaultValues = Toggle.ON` |
+| Print my own options before named groups | `defaultOptionsFirst = Toggle.ON` |
+| Reject a repeated single-value option | `failOnDuplicateOptions = Toggle.ON` |
+| Give positionals their own `Arguments:` heading | `separateArgumentsSection = Toggle.ON` |
+| Sort options alphabetically | `sortOptions = true` |
+| Static brand text or examples, top or bottom | `header` / `footer` |
+| Dynamic or plugin-provided sections | `helpSectionProvider`, or implement `HelpSectionProvider` on the command itself |
+| One provider serving many commands | A `HelpContext` overload, keyed by `context.fullName()` |
+| This command listed under a heading in the parent | `helpGroup` on the *subcommand* (it renders in the parent, not here) |
+| A docs link at the end of help | `helpUrl` |
+
+## What wins
+
+Each layer is stated once here; the individual attributes link back to this page.
+
+- **Header/footer/sections:** an explicit `HelpSectionProvider` value beats the annotation `header`/`footer`. With no provider set, a command that implements `HelpSectionProvider` provides for itself.
+- **Toggles:** an explicit `ON`/`OFF` beats the parent group's resolved value, which beats the fleet default, which beats off. Set a fleet default once for a whole CLI instead of repeating the annotation:
+
+```java
+AeshCommandRegistryBuilder.<CommandInvocation>builder()
+    .helpDefaults(EnumSet.of(HelpFeature.SHOW_DEFAULT_VALUES))
+    .command(MyGroup.class)
+    ...
+```
+
+## One command using several knobs
+
+```java
+@CommandDefinition(
+    name = "deploy",
+    description = "Deploy an application",
+    generateHelp = true,
+    header = "Runs the deployment pipeline.",
+    footer = "For support, contact ops@example.com",
+    helpUrl = "https://example.com/deploy",
+    separateArgumentsSection = Toggle.ON,
+    showDefaultValues = Toggle.ON
+)
+public class DeployCommand implements Command<CommandInvocation> {
+
+    @Option(description = "Target environment", defaultValue = "staging")
+    String target;
+
+    @Option(description = "Deploy to production", helpGroup = "Environments", hasValue = false)
+    boolean prod;
+
+    @Argument(description = "The artifact to deploy")
+    String artifact;
+
+    @Override
+    public CommandResult execute(CommandInvocation invocation) {
+        ...
+    }
+}
+```
+
+## Beyond the terminal
+
+The same providers feed the generated docs (AsciiDoc, Markdown, AI skill files), where the `HelpContext` also carries the output format so content can differ per format. See [Documentation Generation](/docs/aesh/documentation-generation).
