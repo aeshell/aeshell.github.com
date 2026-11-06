@@ -30,6 +30,7 @@ The `@CommandDefinition` annotation is used to define a command class.
 | `sortOptions` | `boolean` | `false` | Sort help options alphabetically by name (after explicit option order) |
 | `collapseSynopsis` | `Toggle` | `INHERIT` | Collapse optional flags to `[OPTIONS]` in the `Usage:` synopsis |
 | `defaultOptionsFirst` | `Toggle` | `INHERIT` | Print the default `Options:` section before named help groups |
+| `separateArgumentsSection` | `Toggle` | `INHERIT` | Print positionals under their own `Arguments:` heading after the usage line |
 | `showDefaultValues` | `Toggle` | `INHERIT` | Show each option's default value under its description (`Default: <value>`) |
 | `failOnDuplicateOptions` | `Toggle` | `INHERIT` | Fail parsing when a single-value option is repeated |
 | `helpUrl` | `String` | `""` | URL to documentation (shown in `--help` output) |
@@ -528,6 +529,33 @@ public class BundleHelpProvider implements HelpSectionProvider {
 ```
 
 `HelpContext` carries the simple `name()`, the space-separated `fullName()` path from the root command (e.g. `app run`), the `command()` instance being rendered, and the `format()` output format (`null` for terminal `--help`). The default overloads delegate to the format-aware variants when a format is present, else to the parameterless methods — existing providers keep working unchanged.
+
+## Positional Arguments Section
+
+By default positional arguments trail the last option section with no heading, which makes them look like part of whatever group happens to be last. With `separateArgumentsSection = Toggle.ON` they print under their own `Arguments:` heading right after the usage line, sharing the option description column:
+
+```java
+@CommandDefinition(
+    name = "run",
+    description = "Run scripts",
+    separateArgumentsSection = Toggle.ON,
+    generateHelp = true
+)
+public class RunCommand implements Command<CommandInvocation> { ... }
+```
+
+```
+Usage: run [OPTIONS] [<scriptOrFile>] [<userParams>...]
+
+Arguments:
+  <scriptOrFile>            A file or URL to a Java code file
+  <userParams>              Parameters for the script
+
+Options:
+  ...
+```
+
+Like the other help toggles this is a `Toggle`: an explicit `ON`/`OFF` wins, otherwise the parent group value wins, otherwise the fleet default (`HelpFeature.SEPARATE_ARGUMENTS_SECTION`) wins. Set it once on the registry for a whole CLI.
 
 ### Merging with helpGroup
 
