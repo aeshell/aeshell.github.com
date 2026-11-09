@@ -45,6 +45,7 @@ For group commands, a `<name> commands:` listing (or the named `helpGroup` secti
 | Dynamic or plugin-provided sections | `helpSectionProvider`, or implement `HelpSectionProvider` on the command itself |
 | One provider serving many commands | A `HelpContext` overload, keyed by `context.fullName()` |
 | This command listed under a heading in the parent | `helpGroup` on the *subcommand* (it renders in the parent, not here) |
+| Show a positional inside an option group | `helpGroup` on `@Argument`/`@Arguments` (+ `order` to position it) |
 | A docs link at the end of help | `helpUrl` |
 
 ## What wins
@@ -59,6 +60,18 @@ AeshCommandRegistryBuilder.<CommandInvocation>builder()
     .helpDefaults(EnumSet.of(HelpFeature.SHOW_DEFAULT_VALUES))
     .command(MyGroup.class)
     ...
+```
+
+## Grouped positionals
+
+A positional with a `helpGroup` leaves the positional flow and renders inside that option group, sharing the group's `order` namespace with its options (lower prints first; ties keep options before positionals, positionals in index order). Ungrouped positionals are unaffected, so a command can mix both.
+
+```java
+@Option(description = "Target environment", helpGroup = "Environments", order = 1)
+String target;
+
+@Argument(description = "The artifact to deploy", helpGroup = "Environments", order = 2)
+String artifact;
 ```
 
 ## One command using several knobs
