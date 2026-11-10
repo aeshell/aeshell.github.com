@@ -75,6 +75,10 @@ String target;
 String artifact;
 ```
 
+## Help width
+
+Help wraps to the live terminal width when one answers, so the same `--help` reflows on narrow and wide terminals. Resolution order: the `aesh.help.width` system property, then the `COLUMNS` environment variable, then the terminal width, then 80 columns. Anything below 40 columns clamps up to 40.
+
 ## One command using several knobs
 
 ```java
