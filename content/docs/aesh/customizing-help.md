@@ -29,7 +29,7 @@ Documentation: https://example.com/deploy        <- helpUrl
 For support, contact ops@example.com             <- footer
 ```
 
-For group commands, a `<name> commands:` listing (or the named `helpGroup` sections plus `Other:`) is inserted after the options and before the footer. The provider's additional sections merge into that listing: a section whose name matches a `helpGroup` is appended to the group instead of creating a duplicate heading.
+For group commands, a `<name> commands:` listing (or the named `helpGroup` sections plus `Other:`) is inserted after the options and before the footer. A group-level `-h` behaves like the subcommand's own: `app -h run` shows run's help instead of failing on its required options. The provider's additional sections merge into that listing: a section whose name matches a `helpGroup` is appended to the group instead of creating a duplicate heading.
 
 ## Which knob do I need?
 
