@@ -16,7 +16,7 @@ Deploy an application                            <- description
 Usage: deploy [OPTIONS] <artifact>               <- synopsis (collapseSynopsis)
 
 Runs the deployment pipeline.                    <- header
-Arguments:                                       <- separateArgumentsSection
+Arguments:                                       <- argumentsSection = FIRST (or LAST: after Options:)
   <artifact>         The artifact to deploy
 Options:                                         <- default Options section
   -h, --help             Display this help and exit
@@ -39,7 +39,7 @@ For group commands, a `<name> commands:` listing (or the named `helpGroup` secti
 | Show each option's default under its description | `showDefaultValues = Toggle.ON` |
 | Print my own options before named groups | `defaultOptionsFirst = Toggle.ON` |
 | Reject a repeated single-value option | `failOnDuplicateOptions = Toggle.ON` |
-| Give positionals their own `Arguments:` heading | `separateArgumentsSection = Toggle.ON` |
+| Give positionals their own `Arguments:` heading, first or last | `argumentsSection = ArgumentsSection.FIRST` (or `LAST`) |
 | Sort options alphabetically | `sortOptions = true` |
 | Static brand text or examples, top or bottom | `header` / `footer` |
 | Dynamic or plugin-provided sections | `helpSectionProvider`, or implement `HelpSectionProvider` on the command itself |
@@ -53,11 +53,12 @@ For group commands, a `<name> commands:` listing (or the named `helpGroup` secti
 Each layer is stated once here; the individual attributes link back to this page.
 
 - **Header/footer/sections:** an explicit `HelpSectionProvider` value beats the annotation `header`/`footer`. With no provider set, a command that implements `HelpSectionProvider` provides for itself.
-- **Toggles:** an explicit `ON`/`OFF` beats the parent group's resolved value, which beats the fleet default, which beats off. Set a fleet default once for a whole CLI instead of repeating the annotation:
+- **Toggles:** an explicit `ON`/`OFF` beats the parent group's resolved value, which beats the fleet default, which beats off. The arguments section works the same way with four states (`OFF`/`FIRST`/`LAST`), defaulting to off instead of a toggle:
 
 ```java
 AeshCommandRegistryBuilder.<CommandInvocation>builder()
     .helpDefaults(EnumSet.of(HelpFeature.SHOW_DEFAULT_VALUES))
+    .argumentsSectionDefault(ArgumentsSection.FIRST)
     .command(MyGroup.class)
     ...
 ```
@@ -84,7 +85,7 @@ String artifact;
     header = "Runs the deployment pipeline.",
     footer = "For support, contact ops@example.com",
     helpUrl = "https://example.com/deploy",
-    separateArgumentsSection = Toggle.ON,
+    argumentsSection = ArgumentsSection.FIRST,
     showDefaultValues = Toggle.ON
 )
 public class DeployCommand implements Command<CommandInvocation> {
