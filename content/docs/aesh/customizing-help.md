@@ -38,6 +38,7 @@ For group commands, a `<name> commands:` listing (or the named `helpGroup` secti
 | Collapse a long `Usage:` line to `[OPTIONS]` | `collapseSynopsis = Toggle.ON` |
 | Show each option's default under its description | `showDefaultValues = Toggle.ON` |
 | Print my own options before named groups | `defaultOptionsFirst = Toggle.ON` |
+| Print the header before the `Usage:` line instead of after it | `headerBeforeSynopsis = Toggle.ON` |
 | Reject a repeated single-value option | `failOnDuplicateOptions = Toggle.ON` |
 | Give positionals their own `Arguments:` heading, first or last | `argumentsSection = ArgumentsSection.FIRST` (or `LAST`) |
 | Sort options alphabetically | `sortOptions = true` |
