@@ -78,6 +78,19 @@ AeshCommandRuntimeBuilder.<CommandInvocation>builder()
     .build();
 ```
 
+## Capturing output
+
+Everything aesh itself writes — command output and the generated `--help` — goes to the shell of the runtime (`invocation.println` writes to `invocation.getShell()`). To capture it without implementing `Shell` for its write methods, set a handler on the runtime builder or the runner:
+
+```java
+AeshCommandRuntimeBuilder.<CommandInvocation>builder()
+    .commandRegistry(registry)
+    .commandOutputHandler(captured::append)
+    .build();
+```
+
+The handler tees: the shell still receives every string, and the handler additionally gets a copy. With no shell on the runtime the output goes to `System.out` as before, plus the handler copy.
+
 ## Grouped positionals
 
 A positional with a `helpGroup` leaves the positional flow and renders inside that option group, sharing the group's `order` namespace with its options (lower prints first; ties keep options before positionals, positionals in index order). Ungrouped positionals are unaffected, so a command can mix both.
