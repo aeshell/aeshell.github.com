@@ -21,7 +21,7 @@ The `@CommandDefinition` annotation is used to define a command class.
 | `description` | `String` | `""` | Command description shown in help |
 | `generateHelp` | `boolean` | `false` | Auto-generate `--help` / `-h` boolean flag. Bypasses required argument validation when set. |
 | `disableParsing` | `boolean` | `false` | Skip parsing (everything goes to @Arguments) |
-| `version` | `String` | `""` | Version string (adds `--version`, `-v` option) |
+| `version` | `String` | `""` | Version string (adds `--version`, `-v` option). An explicit `-v` keeps working and `--version` stays long-only; an explicit `--version` replaces the generated one |
 | `validator` | `Class<? extends CommandValidator>` | `NullCommandValidator.class` | Validator to run before execution |
 | `resultHandler` | `Class<? extends ResultHandler>` | `NullResultHandler.class` | Handler to run after execution |
 | `activator` | `Class<? extends CommandActivator>` | `NullCommandActivator.class` | Activator to check if command is available |
