@@ -421,6 +421,20 @@ AeshRuntimeRunner.builder()
 
 In `AeshRuntimeRunner`, the `output` consumer writes to `System.err`. For subcommand typos, the handler is called first, then the command's help is displayed.
 
+#### Argument Files
+
+An argument that is exactly `@file` is replaced by the arguments listed in that file (UTF-8, one per line or whitespace separated). Single or double quotes group words, a `#` starts a comment line, and `@@` escapes a literal `@`. Only whole arguments expand: `--body=@file` stays as it is. Files may reference further files; circles and unreadable files are usage errors. Off by default:
+
+```java
+AeshRuntimeRunner.builder()
+    .command(MyCommand.class)
+    .argumentFiles(true)
+    .args(args)
+    .execute();
+```
+
+The same flag exists on `AeshCommandRuntimeBuilder` for direct `CommandRuntime` use. Interactive console lines do not expand; only pre-tokenized arguments do.
+
 ### Executing Commands
 
 #### Single Command Execution
