@@ -94,6 +94,32 @@ String artifact;
 
 Help wraps to the live terminal width when one answers, so the same `--help` reflows on narrow and wide terminals. Resolution order: the `aesh.help.width` system property, then the `COLUMNS` environment variable, then the terminal width, then 80 columns. Anything below 40 columns clamps up to 40.
 
+## Usage errors
+
+After a usage error (unknown option, missing value) the runner prints the error plus the full help by default. For commands with many options that scrolls the error away, so the runner can print the `Usage:` block alone instead — optionally collapsed — followed by a hint:
+
+```
+ERROR: The option --no-such-option is unknown.
+Usage: camel ps [-h] [--sort=<sort>] [--json]
+Try 'camel ps --help' for more information.
+```
+
+```java
+AeshRuntimeRunner.builder()
+    .command(MyCommand.class)
+    .usageErrorMode(AeshRuntimeRunner.UsageErrorMode.COLLAPSED_USAGE)
+    ...
+```
+
+| Mode | Prints after the error |
+|---|---|
+| `FULL_HELP` (default) | The full help, exactly as before, with no hint |
+| `USAGE` | The `Usage:` block plus `Try '<command> --help' for more information.` |
+| `COLLAPSED_USAGE` | The usage collapsed to `Usage: cmd [OPTIONS]`, plus the hint |
+| `HINT_ONLY` | Only the hint, no usage |
+
+`--help` itself always keeps the full list. To render the block yourself, `CommandLineParser.printSynopsis(collapsed)` returns the `Usage:` lines alone (honoring ANSI mode, with `[COMMAND]` for groups) — no need to cut it out of `printHelp()`.
+
 ## One command using several knobs
 
 ```java
