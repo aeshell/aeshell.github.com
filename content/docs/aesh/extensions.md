@@ -15,14 +15,14 @@ The `aesh-builtins` module provides ready-to-use POSIX-like command implementati
 <dependency>
     <groupId>org.aesh</groupId>
     <artifactId>aesh-builtins</artifactId>
-    <version>3.17.5</version>
+    <version>3.19</version>
 </dependency>
 ```
 
 ### Gradle
 
 ```groovy
-implementation 'org.aesh:aesh-builtins:3.17.5'
+implementation 'org.aesh:aesh-builtins:3.19'
 ```
 
 ## Available Commands

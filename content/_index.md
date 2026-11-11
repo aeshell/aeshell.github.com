@@ -238,7 +238,7 @@ private static void read(TerminalConnection connection, Readline readline) {
 <dependency>
     <groupId>org.aesh</groupId>
     <artifactId>aesh</artifactId>
-    <version>3.16</version>
+    <version>3.19</version>
 </dependency>
 ```
 
@@ -247,7 +247,7 @@ private static void read(TerminalConnection connection, Readline readline) {
 <dependency>
     <groupId>org.aesh</groupId>
     <artifactId>readline</artifactId>
-    <version>3.16</version>
+    <version>3.19</version>
 </dependency>
 ```
 
@@ -255,12 +255,12 @@ private static void read(TerminalConnection connection, Readline readline) {
 
 **Æsh:**
 ```groovy
-implementation 'org.aesh:aesh:3.16'
+implementation 'org.aesh:aesh:3.19'
 ```
 
 **Readline:**
 ```groovy
-implementation 'org.aesh:readline:3.16'
+implementation 'org.aesh:readline:3.19'
 ```
 
 **Extensions (Optional - Ready-made commands):**

@@ -84,14 +84,14 @@ SSH (Secure Shell) provides encrypted, authenticated terminal access. This is th
 <dependency>
     <groupId>org.aesh</groupId>
     <artifactId>aesh-terminal-ssh</artifactId>
-    <version>3.16</version>
+    <version>3.19</version>
 </dependency>
 ```
 
 ### Gradle Dependency
 
 ```groovy
-implementation 'org.aesh:terminal-ssh:3.16'
+implementation 'org.aesh:terminal-ssh:3.19'
 ```
 
 ### Basic SSH Server
@@ -347,7 +347,7 @@ Telnet provides simple, unencrypted terminal access. **Use only for development 
 <dependency>
     <groupId>org.aesh</groupId>
     <artifactId>aesh-terminal-telnet</artifactId>
-    <version>3.16</version>
+    <version>3.19</version>
 </dependency>
 ```
 
@@ -427,7 +427,7 @@ The terminal-http module provides:
 <dependency>
     <groupId>org.aesh</groupId>
     <artifactId>terminal-http</artifactId>
-    <version>3.16</version>
+    <version>3.19</version>
 </dependency>
 ```
 

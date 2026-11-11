@@ -15,7 +15,7 @@ Add the following dependency to your Maven project:
 <dependency>
   <groupId>org.aesh</groupId>
   <artifactId>readline</artifactId>
-  <version>3.16</version>
+  <version>3.19</version>
 </dependency>
 ```
 
@@ -23,7 +23,7 @@ For Gradle:
 
 ```groovy
 dependencies {
-    implementation 'org.aesh:readline:3.16'
+    implementation 'org.aesh:readline:3.19'
 }
 ```
 
