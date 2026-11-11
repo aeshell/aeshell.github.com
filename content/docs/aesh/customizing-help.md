@@ -64,6 +64,20 @@ AeshCommandRegistryBuilder.<CommandInvocation>builder()
     ...
 ```
 
+Set the fleet defaults once on the registry builder; every container the registry builds inherits them. Only applications that hand-roll `AeshCommandContainerBuilder` instances outside a registry need to set them per builder.
+
+## ANSI colors
+
+Help uses ANSI colors on a terminal and plain text when stdout is redirected (`mycli --help > help.txt` stays plain), unless `FORCE_COLOR`/`CLICOLOR_FORCE` is set or `NO_COLOR` is present (`NO_COLOR` always wins). `AeshRuntimeRunner` applies this automatically. Applications that run commands through `CommandRuntime` directly resolve the same rule once and pass the boolean:
+
+```java
+boolean colors = AeshRuntimeRunner.AnsiMode.AUTO.resolve();
+AeshCommandRuntimeBuilder.<CommandInvocation>builder()
+    .commandRegistry(registry)
+    .ansiColors(colors)
+    .build();
+```
+
 ## Grouped positionals
 
 A positional with a `helpGroup` leaves the positional flow and renders inside that option group, sharing the group's `order` namespace with its options (lower prints first; ties keep options before positionals, positionals in index order). Ungrouped positionals are unaffected, so a command can mix both.
