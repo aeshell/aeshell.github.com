@@ -53,7 +53,7 @@ For group commands, a `<name> commands:` listing (or the named `helpGroup` secti
 
 Each layer is stated once here; the individual attributes link back to this page.
 
-- **Header/footer/sections:** an explicit `HelpSectionProvider` value beats the annotation `header`/`footer`. With no provider set, a command that implements `HelpSectionProvider` provides for itself. Headers and footers wrap at the help width like everything else, so providers can return plain sentences; explicit line breaks in the text are kept as-is.
+- **Header/footer/sections:** an explicit `HelpSectionProvider` value beats the annotation `header`/`footer`. With no provider set, a command that implements `HelpSectionProvider` provides for itself. Headers and footers wrap at the help width like everything else, so providers can return plain sentences; explicit line breaks in the text are kept as-is. A line that starts with whitespace is never wrapped, so indent example commands to keep them copy-pasteable.
 - **Toggles:** an explicit `ON`/`OFF` beats the parent group's resolved value, which beats the fleet default, which beats off. The arguments section works the same way with four states (`OFF`/`FIRST`/`LAST`), defaulting to off instead of a toggle:
 
 ```java
