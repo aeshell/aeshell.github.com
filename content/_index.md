@@ -238,7 +238,7 @@ private static void read(TerminalConnection connection, Readline readline) {
 <dependency>
     <groupId>org.aesh</groupId>
     <artifactId>aesh</artifactId>
-    <version>3.19</version>
+    <version>3.19.1</version>
 </dependency>
 ```
 
@@ -255,7 +255,7 @@ private static void read(TerminalConnection connection, Readline readline) {
 
 **Æsh:**
 ```groovy
-implementation 'org.aesh:aesh:3.19'
+implementation 'org.aesh:aesh:3.19.1'
 ```
 
 **Readline:**

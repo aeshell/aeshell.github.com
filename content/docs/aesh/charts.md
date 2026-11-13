@@ -15,14 +15,14 @@ Add the `aesh-charts` dependency alongside `aesh`:
 <dependency>
     <groupId>org.aesh</groupId>
     <artifactId>aesh-charts</artifactId>
-    <version>3.19</version>
+    <version>3.19.1</version>
 </dependency>
 ```
 
 Gradle:
 
 ```groovy
-implementation 'org.aesh:aesh-charts:3.19'
+implementation 'org.aesh:aesh-charts:3.19.1'
 ```
 
 ## Chart Types
