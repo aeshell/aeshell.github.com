@@ -123,6 +123,22 @@ String doc = DocumentationGenerator.builder()
     .generateSingle();
 ```
 
+### Matching the Terminal Help
+
+By default the builder resolves help toggles without fleet defaults, so a collapsed terminal synopsis renders expanded in the docs. Pass the same fleet settings the registry uses (before `commandClass`, which builds immediately) to keep them identical:
+
+```java
+DocumentationGenerator.builder()
+    .helpDefaults(EnumSet.of(HelpFeature.COLLAPSE_SYNOPSIS))
+    .argumentsSectionDefault(ArgumentsSection.FIRST)
+    .commandClass(MyCommand.class)
+    .outputDir(new File("docs/pages"))
+    .format(DocFormat.ASCIIDOC)
+    .generate();
+```
+
+`helpDefaults` governs what the renderers read (collapsed synopsis, option order, default values); `argumentsSectionDefault` is resolved on the model for parity, while doc layout keeps its own ARGUMENTS section. A parser handed to `parser(...)` keeps its own resolution.
+
 ## Generated Sections
 
 Each generated page includes:
