@@ -66,6 +66,8 @@ AeshCommandRegistryBuilder.<CommandInvocation>builder()
 
 Set the fleet defaults once on the registry builder; every container the registry builds inherits them. Only applications that hand-roll `AeshCommandContainerBuilder` instances outside a registry need to set them per builder.
 
+`showDefaultValues` also governs the generated reference docs (AsciiDoc, Markdown, AI skill files): without it, no `Default` line or column is rendered. Rendered defaults always show the raw declared expression — a default of `${env:API_KEY:-}` is documented as-is, never the resolved secret from the generating shell.
+
 ## ANSI colors
 
 Help uses ANSI colors on a terminal and plain text when stdout is redirected (`mycli --help > help.txt` stays plain), unless `FORCE_COLOR`/`CLICOLOR_FORCE` is set or `NO_COLOR` is present (`NO_COLOR` always wins). `AeshRuntimeRunner` applies this automatically. Applications that run commands through `CommandRuntime` directly resolve the same rule once and pass the boolean:
