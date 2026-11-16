@@ -315,6 +315,17 @@ AeshRuntimeRunner.builder().command(MyCommand.class).args(args).execute();
 
 All three approaches are backward-compatible with existing builds. If none apply, ServiceLoader discovery works as before.
 
+### Skipping the class path scan
+
+Discovery opens every JAR on the class path, which costs tens of milliseconds per start on large class paths. An application that knows its registries can skip the scan entirely:
+
+```java
+MetadataProviderRegistry.useOnly(new InternalCommandMetadataRegistry(), new _AeshMetadataRegistry());
+AeshRuntimeRunner.builder().command(MyCommand.class).args(args).execute();
+```
+
+No scan happens while this set stands; lookups consult the given registries in order. Include aesh's own internal registry when alias/export commands are used. A later `register()` call prepends to the set, and `reset()` clears it and re-enables discovery.
+
 ### Processor Options
 
 Configure via `-A` compiler flags:
