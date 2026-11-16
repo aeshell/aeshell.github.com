@@ -97,6 +97,8 @@ The handler tees: the shell still receives every string, and the handler additio
 
 A positional with a `helpGroup` leaves the positional flow and renders inside that option group, sharing the group's `order` namespace with its options (lower prints first; ties keep options before positionals, positionals in index order). Ungrouped positionals are unaffected, so a command can mix both.
 
+Generated reference docs (AsciiDoc, Markdown, AI skill files) render the same groups as subsections, with ungrouped options directly under the heading as before. Grouped positionals stay in the docs' `ARGUMENTS` section.
+
 ```java
 @Option(description = "Target environment", helpGroup = "Environments", order = 1)
 String target;
