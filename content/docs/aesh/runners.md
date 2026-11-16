@@ -423,7 +423,7 @@ In `AeshRuntimeRunner`, the `output` consumer writes to `System.err`. For subcom
 
 #### Argument Files
 
-An argument that is exactly `@file` is replaced by the arguments listed in that file (UTF-8, one per line or whitespace separated). Single or double quotes group words, a `#` starts a comment line, and `@@` escapes a literal `@`. Only whole arguments expand: `--body=@file` stays as it is. Files may reference further files; circles and unreadable files are usage errors. Off by default:
+An argument that is exactly `@file` is replaced by the arguments listed in that file (UTF-8, one per line or whitespace separated; runs of whitespace count as one separator). Single or double quotes group words, a `#` starts a comment line, and `@@` escapes a literal `@`. Only whole arguments expand: `--body=@file` stays as it is. Files may reference further files; circles and unreadable files are usage errors. Off by default:
 
 ```java
 AeshRuntimeRunner.builder()
